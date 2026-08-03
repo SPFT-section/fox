@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reader — SECTiN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/reader.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">
+        <a href="index.html" class="logo">SECTiN</a>
+        <span class="tagline">Light Novels</span>
+      </div>
+      <div class="top-actions">
+        <span class="lang">EN</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="progress-bar"><span id="progressFill"></span></div>
+
+  <div class="reader-settings">
+    <a href="#" class="btn btn-sm" id="backToNovel" style="padding:6px 12px;"><i class="fa-solid fa-chevron-left"></i>&nbsp; Novel</a>
+    <select id="fontSel">
+      <option value="Small">Small</option><option value="Regular">Regular</option><option value="Large">Large</option>
+    </select>
+    <select id="chapterSelect" style="flex:1;max-width:280px;"></select>
+  </div>
+
+  <main class="reader-wrap">
+    <div class="reader-top" id="readerTop"></div>
+    <article class="reader-body" id="readerBody"></article>
+    <div class="reader-nav">
+      <a href="#" class="btn" id="prevBtn"><i class="fa-solid fa-chevron-left"></i>&nbsp; Previous</a>
+      <span id="pageInfo" style="color:var(--text-muted);font-size:13px;align-self:center;"></span>
+      <a href="#" class="btn" id="nextBtn">Next&nbsp;<i class="fa-solid fa-chevron-right"></i></a>
+    </div>
+  </main>
+
+  <div class="toast"></div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="f-brand">SECTiN <span>· Light Novels</span></div>
+      <div class="social-icons">
+        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

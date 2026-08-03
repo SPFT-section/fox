@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Write — SECTiN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/write.js"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">
+        <a href="index.html" class="logo">SECTiN</a>
+        <span class="tagline">Light Novels</span>
+      </div>
+      <div class="top-actions">
+        <span class="lang">EN</span>
+        <a href="login.html" class="btn btn-sm">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="container">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="library.html">Library</a></li>
+        <li><a href="rankings.html">Rankings</a></li>
+        <li><a href="write.html" class="active">Write</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="favorites.html">Favorites</a></li>
+        <li><a href="settings.html">Settings</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- MY NOVELS LIST -->
+    <section id="writerHome">
+      <div class="section-head" style="margin-top:36px;">
+        <h2>My Novels</h2>
+        <button class="btn btn-solid" id="newNovelBtn"><i class="fa-solid fa-plus"></i>&nbsp; New Novel</button>
+      </div>
+      <div id="myNovelGrid" class="grid"></div>
+      <p id="myNovelEmpty" style="text-align:center;color:var(--text-muted);padding:60px 0;display:none;">You haven't written anything yet. Click <strong>New Novel</strong> to start.</p>
+    </section>
+
+    <!-- FULLSCREEN WRITING STUDIO -->
+    <section id="editorView" class="ws-studio" style="display:none;">
+
+      <div class="ws-topbar">
+        <a href="#" class="ws-back" id="backToList"><i class="fa-solid fa-arrow-left"></i></a>
+        <input type="text" id="fTitle" class="ws-title" placeholder="Untitled Story">
+        <div class="ws-top-right">
+          <select id="fStatus" class="ws-status">
+            <option value="draft">Draft</option>
+            <option value="published">Published</option>
+          </select>
+          <button class="btn btn-solid" id="saveNovelBtn"><i class="fa-solid fa-floppy-disk"></i>&nbsp; Save</button>
+        </div>
+      </div>
+
+      <div class="ws-body">
+        <aside class="ws-side">
+          <div class="ws-sect-title" id="editorTitle">Novel Details</div>
+
+          <div class="ws-details">
+            <div class="field">
+              <label for="fJp">JAPANESE SUBTITLE</label>
+              <input type="text" id="fJp" placeholder="我がライトノベル (optional)">
+            </div>
+            <div class="field">
+              <label>GENRES</label>
+              <div class="genres ws-genres" id="fGenres"></div>
+            </div>
+            <div class="field">
+              <label for="fTags">TAGS (comma separated)</label>
+              <input type="text" id="fTags" placeholder="coming-of-age, dark, romance">
+            </div>
+            <div class="field">
+              <label for="fCover">COVER IMAGE URL</label>
+              <input type="url" id="fCover" placeholder="https://example.com/cover.jpg">
+            </div>
+            <div class="field">
+              <label for="fDesc">DESCRIPTION</label>
+              <textarea id="fDesc" rows="3" placeholder="A short summary to hook readers..."></textarea>
+            </div>
+          </div>
+
+          <div class="ws-sect-title" style="margin-top:26px;">
+            <span>Chapters</span>
+            <button class="btn btn-sm" id="addChapterBtn"><i class="fa-solid fa-plus"></i>&nbsp; Add</button>
+          </div>
+          <div id="chapterList" class="ws-chapters"></div>
+          <p id="chapterEmpty" style="text-align:center;color:var(--text-muted);padding:24px 0;display:none;">No chapters yet.</p>
+        </aside>
+
+        <section class="ws-stage">
+          <div class="ws-blank" id="wsBlank">
+            <div class="ws-blank-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+            <h3>Start writing</h3>
+            <p>Pick a chapter on the left, or click <strong>Add</strong> to begin a new one.</p>
+          </div>
+
+          <div class="ws-panel" id="chapterEditor" style="display:none;">
+            <div class="ws-panel-head">
+              <span class="ws-panel-tag" id="chapterEditorHead">New Chapter</span>
+              <div class="sg-actions">
+                <button class="btn" id="cancelChapterBtn">Cancel</button>
+                <button class="btn btn-solid" id="saveChapterBtn"><i class="fa-solid fa-check"></i>&nbsp; Save Chapter</button>
+              </div>
+            </div>
+            <input type="text" id="fChTitle" class="ws-ch-title" placeholder="Chapter title">
+            <div class="ws-tools">
+              <button type="button" class="btn btn-sm" id="insImgBtn" title="Insert an image"><i class="fa-solid fa-image"></i>&nbsp; Image</button>
+              <input type="file" id="insImgFile" accept="image/*" style="display:none">
+              <span class="ws-tools-hint">To mark an image, put <code>![caption](url)</code> on its own line. Use <strong>Image</strong> to upload one from your device.</span>
+              <button type="button" class="btn btn-sm" id="previewToggle">Preview</button>
+            </div>
+            <textarea id="fChBody" class="writer" placeholder="Write your chapter here.  Leave a blank line between paragraphs."></textarea>
+            <div id="fChPreview" class="writer-preview" style="display:none;"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="f-brand">SECTiN <span>· Light Novels</span></div>
+      <div class="social-icons">
+        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
