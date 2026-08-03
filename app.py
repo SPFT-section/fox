@@ -1,5 +1,5 @@
 """
-SECTiN — real backend
+Fox — real backend
 Real login accounts: SQLite users, hashed passwords, server sessions,
 and per-user syncing of favorites / history / settings.
 """

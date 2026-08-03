@@ -1,7 +1,7 @@
-/* SECTiN — reader */
+/* Fox — reader */
 (function () {
   'use strict';
-  const S = window.SECTiN, U = window.SectUI;
+  const S = window.Fox, U = window.SectUI;
 
   let novel = null, chapter = 1;
 
@@ -10,7 +10,7 @@
     const q = new URLSearchParams(location.search);
     const id = q.get('id');
     if (!id) { window.location.href = 'library.html'; return; }
-    window.SECTiN.getNovel(id).then(function (n) {
+    window.Fox.getNovel(id).then(function (n) {
       if (!n) { window.location.href = 'library.html'; return; }
       novel = n;
       chapter = Math.min(parseInt(q.get('c') || '1', 10) || 1, novel.chapters || 1);
@@ -39,7 +39,7 @@
     document.querySelectorAll('#readerTop, #readerBody').forEach(el => el.innerHTML = '');
     const title = `Ch. ${chapter} — ${S.chapterTitle(novel, chapter)}`;
     document.getElementById('readerTop').innerHTML =
-      `<div class="lbl">SECTiN · MACHINE TRANSLATION</div>
+      `<div class="lbl">Fox · MACHINE TRANSLATION</div>
        <h1>${U.esc(novel.title)}</h1><h2>${U.esc(title)}</h2>`;
     const paras = S.chapterBody(novel, chapter);
     document.getElementById('readerBody').innerHTML = paras.length ? U.renderBody(paras.join('\n\n'))

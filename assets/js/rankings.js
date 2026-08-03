@@ -1,7 +1,7 @@
-/* SECTiN — rankings */
+/* Fox — rankings */
 (function () {
   'use strict';
-  const S = window.SECTiN, U = window.SectUI;
+  const S = window.Fox, U = window.SectUI;
 
   document.addEventListener('DOMContentLoaded', function () {
     window.SectInitCommon();
@@ -30,6 +30,6 @@
       t.classList.add('active');
       render(t.dataset.tab);
     }));
-    window.SECTiN.ready.then(function () { render('daily'); });
+    window.Fox.ready.then(function () { render('daily'); });
   });
 })();

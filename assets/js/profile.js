@@ -1,14 +1,14 @@
-/* SECTiN — profile */
+/* Fox — profile */
 (function () {
   'use strict';
-  const S = window.SECTiN, U = window.SectUI;
+  const S = window.Fox, U = window.SectUI;
 
   document.addEventListener('DOMContentLoaded', function () {
     window.SectInitCommon();
     window.SectAuth.ready.then(function () {
       const me = window.SectAuth.current();
       if (!me) { location.href = 'login.html'; return; }
-      window.SECTiN.ready.then(function () { render(me); });
+      window.Fox.ready.then(function () { render(me); });
     });
   });
 

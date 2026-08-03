@@ -1,7 +1,7 @@
-/* SECTiN — library: search + filter + sort + pagination */
+/* Fox — library: search + filter + sort + pagination */
 (function () {
   'use strict';
-  const S = window.SECTiN, U = window.SectUI;
+  const S = window.Fox, U = window.SectUI;
   const PER = 8;
   let q = '', genre = '', sort = 'updated', page = 1;
 
@@ -19,7 +19,7 @@
     document.getElementById('libSort').addEventListener('change', e => { sort = e.target.value; page = 1; render(); });
     if (genre) document.getElementById('libSearch').value = q;
 
-    window.SECTiN.ready.then(render);
+    window.Fox.ready.then(render);
   });
 
   function filtered() {

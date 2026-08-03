@@ -1,13 +1,13 @@
-/* SECTiN — novel detail */
+/* Fox — novel detail */
 (function () {
   'use strict';
-  const S = window.SECTiN, U = window.SectUI;
+  const S = window.Fox, U = window.SectUI;
 
   document.addEventListener('DOMContentLoaded', function () {
     window.SectInitCommon();
     const id = new URLSearchParams(location.search).get('id');
     if (!id) { window.location.href = 'library.html'; return; }
-    window.SECTiN.getNovel(id).then(function (n) {
+    window.Fox.getNovel(id).then(function (n) {
       if (!n) { window.location.href = 'library.html'; return; }
       renderDetail(n);
       renderChapters(n);
@@ -27,13 +27,13 @@
         <h1>${U.esc(n.title)}</h1>
         <div class="tags">${n.genres.map(g => `<span class="genre-tag">${U.esc(g)}</span>`).join('')}</div>
         <div class="stat-row">
-          <div class="stat"><div class="num">${n.chapters}</div><div class="lbl">Chapters</div></div>
-          <div class="stat"><div class="num">${S.fmtNum(n.views)}</div><div class="lbl">Views</div></div>
-          <div class="stat"><div class="num">${n.rating}</div><div class="lbl">Rating</div></div>
+          <div class="stat"><div class="num">${n.chapters}</div><div class="lbl"><i class="fa-solid fa-book-open"></i> Chapters</div></div>
+          <div class="stat"><div class="num">${S.fmtNum(n.views)}</div><div class="lbl"><i class="fa-regular fa-eye"></i> Views</div></div>
+          <div class="stat"><div class="num">${n.rating}</div><div class="lbl"><i class="fa-solid fa-star"></i> Rating</div></div>
         </div>
         <p class="desc">${U.esc(n.desc)}</p>
         <div class="detail-actions">
-          <a href="reader.html?id=${n.id}&c=${next}" class="btn btn-solid">${prog ? 'Continue Reading' : 'Read First Chapter'}</a>
+          <a href="reader.html?id=${n.id}&c=${next}" class="btn btn-solid"><i class="fa-solid fa-book-open"></i>&nbsp; ${prog ? 'Continue Reading' : 'Read First Chapter'}</a>
           <button class="btn" data-fav="${n.id}"><i class="fa-${window.SectFav.has(n.id)?'s':'r'}-fa-star"></i>&nbsp; Add to Favorites</button>
         </div>
       </div>`;

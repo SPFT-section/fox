@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SECTiN — Read Light Novels · Machine Translation</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/fox-favicon.svg">
+  <title>Fox — Read Light Novels · Machine Translation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700;8..60,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/store.js"></script>
@@ -19,12 +20,12 @@
   <header class="topbar">
     <div class="container">
       <div class="brand">
-        <a href="index.html" class="logo">SECTiN</a>
+        <a href="index.html" class="logo"><img src="assets/brand/fox-symbol.svg" class="logo-mark" alt="">Fox</a>
         <span class="tagline">Light Novels</span>
       </div>
       <div class="top-actions">
         <span class="lang">EN</span>
-        <a href="login.html" class="btn btn-sm">Login</a>
+        <a href="login.html" class="btn btn-sm"><i class="fa-solid fa-right-to-bracket"></i>&nbsp;Login</a>
       </div>
     </div>
   </header>
@@ -33,48 +34,54 @@
   <nav class="nav">
     <div class="container">
       <ul>
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="library.html">Library</a></li>
-        <li><a href="rankings.html">Rankings</a></li>
-        <li><a href="write.html">Write</a></li>
-        <li><a href="profile.html">Profile</a></li>
-        <li><a href="history.html">History</a></li>
-        <li><a href="favorites.html">Favorites</a></li>
-        <li><a href="settings.html">Settings</a></li>
+        <li><a href="index.html" class="active"><i class="fa-solid fa-house"></i>Home</a></li>
+        <li><a href="library.html"><i class="fa-solid fa-book-open"></i>Library</a></li>
+        <li><a href="rankings.html"><i class="fa-solid fa-trophy"></i>Rankings</a></li>
+        <li><a href="write.html"><i class="fa-solid fa-feather-pointed"></i>Write</a></li>
+        <li><a href="profile.html"><i class="fa-regular fa-user"></i>Profile</a></li>
+        <li><a href="history.html"><i class="fa-regular fa-clock"></i>History</a></li>
+        <li><a href="favorites.html"><i class="fa-regular fa-star"></i>Favorites</a></li>
+        <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
       </ul>
     </div>
   </nav>
 
   <main class="container">
 
-    <!-- GENRE TAGS -->
+    <!-- GENRE RUBRIC -->
     <div class="genres" id="genresBar"></div>
 
-    <!-- FEATURED NOVEL -->
+    <!-- LEAD STORY -->
     <section class="hero" id="featuredWrap"></section>
 
-    <!-- RECENT UPDATES -->
-    <section class="section">
-      <div class="section-head">
-        <h2>Recent Updates</h2>
-        <a href="library.html" class="link">View all →</a>
-      </div>
-      <div class="grid" id="recentGrid"></div>
-    </section>
+    <!-- TWO-COLUMN BODY -->
+    <div class="layout">
 
-    <!-- DAILY TOP SPENDERS -->
-    <section class="section">
-      <div class="section-head">
-        <h2>Daily Top Spenders</h2>
-        <a href="rankings.html" class="link">Rankings →</a>
+      <div class="layout-main">
+        <!-- RECENT UPDATES -->
+        <section class="section">
+          <div class="section-head">
+            <h2>Recent Updates</h2>
+            <a href="library.html" class="link">View all →</a>
+          </div>
+          <div class="grid" id="recentGrid"></div>
+        </section>
       </div>
-      <div class="spenders" id="spenders"></div>
-    </section>
 
-    <!-- AD BLOCKER -->
-    <div class="adnotice" id="adnotice">
-      <p><i class="fa-solid fa-triangle-exclamation"></i> Ad Blocker Detected — Please disable to support us.</p>
-      <a href="#" class="btn btn-sm" id="dismissAd">Dismiss</a>
+      <aside class="layout-side">
+        <!-- DAILY TOP SPENDERS -->
+        <div class="side-block">
+          <div class="side-head">Daily Top Spenders</div>
+          <div class="spenders" id="spenders"></div>
+        </div>
+
+        <!-- AD BLOCKER -->
+        <div class="adnotice" id="adnotice">
+          <p><i class="fa-solid fa-triangle-exclamation"></i> Ad Blocker Detected — Please disable to support us.</p>
+          <a href="#" class="btn btn-sm" id="dismissAd">Dismiss</a>
+        </div>
+      </aside>
+
     </div>
 
   </main>
@@ -84,7 +91,7 @@
   <!-- FOOTER -->
   <footer>
     <div class="container footer-inner">
-      <div class="f-brand">SECTiN <span>· Light Novels</span></div>
+      <div class="f-brand"><img src="assets/brand/fox-symbol.svg" class="f-mark" alt="">Fox <span>· Light Novels</span></div>
       <div class="social-icons">
         <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>

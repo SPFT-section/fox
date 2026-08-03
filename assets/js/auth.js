@@ -1,4 +1,4 @@
-/* SECTiN — login / signup (backend) */
+/* Fox — login / signup (backend) */
 (function () {
   'use strict';
   window.SectInitCommon();
@@ -15,7 +15,7 @@
     const setMode = m => {
       mode = m;
       q('#authTitle').textContent = m === 'login' ? 'Welcome Back' : 'Create Account';
-      q('#authSub').textContent = m === 'login' ? 'Log in to continue your reading.' : 'Join SECTiN to keep your library synced.';
+      q('#authSub').textContent = m === 'login' ? 'Log in to continue your reading.' : 'Join Fox to keep your library synced.';
       q('#submitBtn').textContent = m === 'login' ? 'Log In' : 'Create Account';
       q('#nameField').style.display = m === 'signup' ? '' : 'none';
       q('#helperRow').style.display = m === 'login' ? '' : 'none';
@@ -53,7 +53,7 @@
       }
       p.then(function (res) {
         if (res && res.ok) {
-          window.SectToast(mode === 'signup' ? 'Account created — welcome to SECTiN!' : 'Welcome back!');
+          window.SectToast(mode === 'signup' ? 'Account created — welcome to Fox!' : 'Welcome back!');
           setTimeout(() => location.href = 'index.html', 700);
           return;
         }
@@ -66,7 +66,7 @@
   function msg(t) {
     const m = document.getElementById('authMsg');
     m.textContent = t;
-    m.style.color = '#ff7b7b';
+    m.style.color = '#f0f0f0';
     setTimeout(() => { m.textContent = ''; }, 3000);
   }
 })();

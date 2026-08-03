@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reader — SECTiN</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/fox-favicon.svg">
+  <title>Reader — Fox</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700;8..60,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/store.js"></script>
@@ -18,7 +19,7 @@
   <header class="topbar">
     <div class="container">
       <div class="brand">
-        <a href="index.html" class="logo">SECTiN</a>
+        <a href="index.html" class="logo"><img src="assets/brand/fox-symbol.svg" class="logo-mark" alt="">Fox</a>
         <span class="tagline">Light Novels</span>
       </div>
       <div class="top-actions">
@@ -31,9 +32,11 @@
 
   <div class="reader-settings">
     <a href="#" class="btn btn-sm" id="backToNovel" style="padding:6px 12px;"><i class="fa-solid fa-chevron-left"></i>&nbsp; Novel</a>
+    <span class="rd-ico" title="Font size"><i class="fa-solid fa-text-height"></i></span>
     <select id="fontSel">
       <option value="Small">Small</option><option value="Regular">Regular</option><option value="Large">Large</option>
     </select>
+    <span class="rd-ico" title="Chapter list"><i class="fa-solid fa-book-bookmark"></i></span>
     <select id="chapterSelect" style="flex:1;max-width:280px;"></select>
   </div>
 
@@ -51,7 +54,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div class="f-brand">SECTiN <span>· Light Novels</span></div>
+      <div class="f-brand"><img src="assets/brand/fox-symbol.svg" class="f-mark" alt="">Fox <span>· Light Novels</span></div>
       <div class="social-icons">
         <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>

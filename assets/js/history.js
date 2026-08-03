@@ -1,7 +1,7 @@
-/* SECTiN — history */
+/* Fox — history */
 (function () {
   'use strict';
-  const S = window.SECTiN, U = window.SectUI;
+  const S = window.Fox, U = window.SectUI;
   const PER = 10;
   let filter = 'all', page = 1;
 
@@ -9,7 +9,7 @@
     window.SectInitCommon();
     window.SectAuth.ready.then(function () {
       if (!window.SectAuth.current()) { location.href = 'login.html'; return; }
-      window.SECTiN.ready.then(function () {
+      window.Fox.ready.then(function () {
         bind();
         render();
       });

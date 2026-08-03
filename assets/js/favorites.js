@@ -1,13 +1,13 @@
-/* SECTiN — favorites */
+/* Fox — favorites */
 (function () {
   'use strict';
-  const S = window.SECTiN, U = window.SectUI;
+  const S = window.Fox, U = window.SectUI;
 
   document.addEventListener('DOMContentLoaded', function () {
     window.SectInitCommon();
     window.SectAuth.ready.then(function () {
       if (!window.SectAuth.current()) { location.href = 'login.html'; return; }
-      window.SECTiN.ready.then(render);
+      window.Fox.ready.then(render);
     });
   });
 

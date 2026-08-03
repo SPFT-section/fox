@@ -1,11 +1,11 @@
-/* SECTiN — homepage */
+/* Fox — homepage */
 (function () {
   'use strict';
-  const S = window.SECTiN, U = window.SectUI;
+  const S = window.Fox, U = window.SectUI;
 
   window.SectInitCommon();
 
-  window.SECTiN.ready.then(function () {
+  window.Fox.ready.then(function () {
     const novels = S.getNovels();
 
     // genre bar
@@ -32,7 +32,7 @@
             <h1>${U.esc(n.title)}</h1>
             <span class="genre-tag">${n.genres.join(' · ')}</span>
             <p class="desc">${U.esc(n.desc)}</p>
-            <div class="meta">${n.chapters} Chapters &nbsp;·&nbsp; ${S.fmtNum(n.views)} Views &nbsp;·&nbsp; by ${U.esc(n.author)}</div>
+            <div class="meta"><i class="fa-solid fa-book-open"></i> ${n.chapters} Chapters &nbsp;·&nbsp; <i class="fa-regular fa-eye"></i> ${S.fmtNum(n.views)} Views &nbsp;·&nbsp; by ${U.esc(n.author)}</div>
             <div class="actions">
               <a href="reader.html?id=${n.id}&c=1" class="btn">START READING</a>
               <button class="btn" id="featFav"><i class="fa-${window.SectFav.has(n.id)?'s':'r'}-fa-star"></i>&nbsp; Favorite</button>
@@ -47,7 +47,7 @@
     // recent updates grid
     const rg = document.getElementById('recentGrid');
     if (rg) {
-      if (!novels.length) rg.innerHTML = `<p class="empty-inline" style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:40px 0;">No stories published yet.</p>`;
+      if (!novels.length) rg.innerHTML = `<p class="empty-inline" style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:40px 0;"><i class="fa-regular fa-folder-open"></i>&nbsp; No stories published yet.</p>`;
       else {
         const sorted = novels.slice().sort((a, b) => a.updated - b.updated).slice(0, 5);
         rg.innerHTML = sorted.map(U.card).join('');

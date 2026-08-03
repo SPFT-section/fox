@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 160" role="img" aria-labelledby="title desc">
+  <title id="title">Fox</title>
+  <desc id="desc">Minimal geometric Fox wordmark for light backgrounds</desc>
+  <path fill="#000000" d="M110 134V40l8-16 16 16h56l-12 22h-40v16h32l-12 22h-20v34z"/>
+  <path fill="#000000" fill-rule="evenodd" d="M262 68a34 34 0 1 1 0 68 34 34 0 1 1 0-68z M247 102c0-10 7-15 15-15s15 5 15 15-7 15-15 15-15-5-15-15z"/>
+  <path fill="#000000" d="M338 65l22 42 42 26-22-42z M402 65l-22 42-42 26 22-42z"/>
+</svg>

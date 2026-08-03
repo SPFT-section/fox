@@ -1,7 +1,7 @@
-/* SECTiN — write / manage novels */
+/* Fox — write / manage novels */
 (function () {
   'use strict';
-  const S = window.SECTiN, U = window.SectUI;
+  const S = window.Fox, U = window.SectUI;
 
   let currentId = null;       // novel being edited
   let editingChapter = null;  // {number,title,body} being edited, null = new chapter
@@ -31,7 +31,8 @@
       const b = e.target.closest('.genre');
       if (b) b.classList.toggle('active');
     });
-    document.getElementById('fCover').addEventListener('blur', updateCover);
+    document.getElementById('fCoverFile').addEventListener('change', onCoverPick);
+    document.getElementById('coverRemove').addEventListener('click', clearCover);
   }
 
   function renderGenreChips(selected) {
@@ -209,7 +210,34 @@
   }
 
   function updateCover() {
-    // validate URL visually on the save side; nothing needed live
+    const url = fieldVal('fCover');
+    const box = document.getElementById('coverPreview');
+    const img = document.getElementById('coverPreviewImg');
+    if (!url) { box.style.display = 'none'; img.removeAttribute('src'); return; }
+    img.src = url;
+    box.style.display = '';
+  }
+
+  function clearCover() {
+    const input = document.getElementById('fCoverFile');
+    if (input) input.value = '';
+    setField('fCover', '');
+    updateCover();
+  }
+
+  function onCoverPick() {
+    const input = document.getElementById('fCoverFile');
+    if (!input.files || !input.files[0]) return;
+    window.SectUploadFile(input.files[0]).then(function (d) {
+      if (d && d.ok) {
+        setField('fCover', d.url);
+        updateCover();
+        window.SectToast('Cover image set.');
+      } else {
+        window.SectToast((d && d.error) || 'Upload failed.');
+      }
+    }).catch(function () { window.SectToast('Upload failed.'); })
+      .then(function () { if (input) input.value = ''; });
   }
 
   window.apiPutNovel = function (id, body) { return window.SectApi('/api/novels/' + encodeURIComponent(id), body); };
@@ -229,26 +257,19 @@
   function onImagePick() {
     const input = document.getElementById('insImgFile');
     if (!input.files || !input.files[0]) return;
-    const fd = new FormData();
-    fd.append('image', input.files[0]);
     const btn = document.getElementById('insImgBtn');
     if (btn) btn.disabled = true;
-    // cookies are sent automatically for same-origin requests
-    fetch('/api/upload', { method: 'POST', body: fd })
-      .then(r => r.json())
-      .then(function (d) {
-        if (d && d.ok) {
-          const url = d.url;
-          const tx = document.getElementById('fChBody');
-          insertImageMarker(tx, url);
-          window.SectToast('Image inserted.');
-          renderLivePreview();
-        } else {
-          window.SectToast((d && d.error) || 'Upload failed.');
-        }
-      })
-      .catch(() => window.SectToast('Upload failed.'))
-      .then(() => { if (btn) btn.disabled = false; input.value = ''; });
+    window.SectUploadFile(input.files[0]).then(function (d) {
+      if (d && d.ok) {
+        const tx = document.getElementById('fChBody');
+        insertImageMarker(tx, d.url);
+        window.SectToast('Image inserted.');
+        renderLivePreview();
+      } else {
+        window.SectToast((d && d.error) || 'Upload failed.');
+      }
+    }).catch(function () { window.SectToast('Upload failed.'); })
+      .then(function () { if (btn) btn.disabled = false; input.value = ''; });
   }
 
   function insertImageMarker(tx, url, alt) {

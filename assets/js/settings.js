@@ -1,4 +1,4 @@
-/* SECTiN — settings */
+/* Fox — settings */
 (function () {
   'use strict';
 
