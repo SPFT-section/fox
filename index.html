@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="assets/brand/fox-favicon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/brand/icon-192.png">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="application-name" content="SECTiN">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SECTiN">
   <title>SECTiN — Light Novel Machine Translation</title>
   <meta name="description" content="SECTiN is a machine-translation platform for light novels.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +30,7 @@
     h1, h2, h3 { font-family: 'Inter', sans-serif; color: var(--h-text); }
 
     .lang-switch { display: flex; gap: 6px; }
+    .brand .logo .logo-mark { height: 26px; width: 26px; flex-shrink: 0; }
     .lbtn {
       font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
       letter-spacing: 1px; padding: 6px 12px; border: 1px solid var(--h-border2);
@@ -151,7 +160,12 @@
   <header class="topbar">
     <div class="container">
       <div class="brand">
-        <a href="#top" class="logo"><b style="letter-spacing:3px;">SECTiN</b></a>
+        <a href="#top" class="logo">
+          <svg class="logo-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M88 196V84l16-24v24h64l-16 32h-32v8h32l-16 32h-16v40H88z"/>
+          </svg>
+          <b style="letter-spacing:3px;">SECTiN</b>
+        </a>
         <span class="tagline" data-i18n="tagline">Light Novels</span>
       </div>
       <div class="top-actions">
@@ -575,6 +589,12 @@
         });
       });
     })();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
   </script>
 </body>
 </html>
