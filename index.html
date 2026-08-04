@@ -4,94 +4,137 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="assets/brand/fox-favicon.svg">
-  <title>Fox — Read Light Novels · Machine Translation</title>
+  <title>SECTiN — Read Light Novels · Machine Translation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700;8..60,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/store.js"></script>
-  <script src="assets/js/ui.js"></script>
-  <script src="assets/js/home.js"></script>
+  <style>
+    :root {
+      --h-bg: #0a0a0a; --h-card: #141414; --h-card2: #1a1a1a;
+      --h-text: #f0f0f0; --h-muted: #888888;
+      --h-border: rgba(255,255,255,.08); --h-border2: rgba(255,255,255,.18);
+    }
+    body { background: var(--h-bg); }
+    .home { padding-bottom: 40px; }
+    .home h1, .home h2, .home h3 { font-family: 'Inter', sans-serif; color: var(--h-text); }
+
+    .hm-hero { padding: 130px 0 120px; text-align: center; border-bottom: 1px solid var(--h-border); }
+    .hm-eyebrow {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--h-muted);
+    }
+    .hm-hero h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; letter-spacing: -1px; line-height: 1.08; max-width: 820px; margin: 22px auto; }
+    .hm-hero h1 .dim { color: var(--h-muted); }
+    .hm-hero .lead {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--h-muted);
+    }
+    .hm-hero p.sub { max-width: 580px; margin: 26px auto 0; color: var(--h-muted); font-size: 15px; line-height: 1.8; }
+    .hm-actions { display: flex; gap: 14px; justify-content: center; margin-top: 42px; flex-wrap: wrap; }
+    .hm-btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px;
+      border: 1px solid var(--h-border2); border-radius: 6px; color: var(--h-text); background: transparent;
+      font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .5px;
+      transition: border-color .25s, background .25s, transform .25s;
+    }
+    .hm-btn:hover { border-color: var(--h-text); background: rgba(255,255,255,.05); transform: translateY(-2px); }
+    .hm-btn-solid { background: var(--h-text); color: var(--h-bg); border-color: var(--h-text); }
+    .hm-btn-solid:hover { background: var(--h-bg); color: var(--h-text); }
+
+    .hm-strip { border-bottom: 1px solid var(--h-border); }
+    .hm-strip .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 44px 28px; text-align: center; }
+    .hm-strip b { display: block; font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 800; color: var(--h-text); }
+    .hm-strip span { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--h-muted); margin-top: 6px; display: block; }
+
+    .hm-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .hm-cell { padding: 80px 44px; }
+    .hm-cell + .hm-cell { border-left: 1px solid var(--h-border); }
+    .hm-cell .ic { font-size: 22px; color: var(--h-text); margin-bottom: 18px; }
+    .hm-cell h2 { font-size: 24px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 12px; }
+    .hm-cell p { color: var(--h-muted); font-size: 14.5px; line-height: 1.75; margin-bottom: 24px; }
+
+    @media (max-width: 820px) {
+      .hm-strip .container { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+      .hm-pair { grid-template-columns: 1fr; }
+      .hm-cell + .hm-cell { border-left: none; border-top: 1px solid var(--h-border); }
+      .hm-hero { padding: 90px 0 80px; }
+    }
+    @media (max-width: 480px) {
+      .hm-strip .container { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- TOP BAR -->
   <header class="topbar">
     <div class="container">
       <div class="brand">
-        <a href="index.html" class="logo"><img src="assets/brand/fox-symbol.svg" class="logo-mark" alt="">Fox</a>
+        <a href="index.html" class="logo"><b style="letter-spacing:3px;">SECTiN</b></a>
         <span class="tagline">Light Novels</span>
       </div>
       <div class="top-actions">
         <span class="lang">EN</span>
-        <a href="login.html" class="btn btn-sm"><i class="fa-solid fa-right-to-bracket"></i>&nbsp;Login</a>
+        <a href="translate.html" class="btn btn-sm"><i class="fa-solid fa-language"></i>&nbsp;Translate</a>
       </div>
     </div>
   </header>
 
-  <!-- NAVBAR -->
   <nav class="nav">
     <div class="container">
       <ul>
         <li><a href="index.html" class="active"><i class="fa-solid fa-house"></i>Home</a></li>
-        <li><a href="library.html"><i class="fa-solid fa-book-open"></i>Library</a></li>
-        <li><a href="rankings.html"><i class="fa-solid fa-trophy"></i>Rankings</a></li>
-        <li><a href="write.html"><i class="fa-solid fa-feather-pointed"></i>Write</a></li>
-        <li><a href="profile.html"><i class="fa-regular fa-user"></i>Profile</a></li>
-        <li><a href="history.html"><i class="fa-regular fa-clock"></i>History</a></li>
-        <li><a href="favorites.html"><i class="fa-regular fa-star"></i>Favorites</a></li>
-        <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+        <li><a href="about.html"><i class="fa-solid fa-circle-info"></i>About</a></li>
+        <li><a href="translate.html"><i class="fa-solid fa-language"></i>Translate</a></li>
       </ul>
     </div>
   </nav>
 
-  <main class="container">
+  <main class="home">
 
-    <!-- GENRE RUBRIC -->
-    <div class="genres" id="genresBar"></div>
-
-    <!-- LEAD STORY -->
-    <section class="hero" id="featuredWrap"></section>
-
-    <!-- TWO-COLUMN BODY -->
-    <div class="layout">
-
-      <div class="layout-main">
-        <!-- RECENT UPDATES -->
-        <section class="section">
-          <div class="section-head">
-            <h2>Recent Updates</h2>
-            <a href="library.html" class="link">View all →</a>
-          </div>
-          <div class="grid" id="recentGrid"></div>
-        </section>
+    <section class="hm-hero">
+      <div class="container">
+        <p class="hm-eyebrow">SECTiN · Light Novel Machine Translation</p>
+        <h1>We Make Light Novels <span class="dim">Borderless</span></h1>
+        <p class="lead">Read Light Novels · Machine Translation</p>
+        <p class="sub">SECTiN is a platform that machine-translates light novels so readers can follow the stories they love — no matter what language they were written in.</p>
+        <div class="hm-actions">
+          <a href="translate.html" class="hm-btn hm-btn-solid"><i class="fa-solid fa-language"></i>Try the Translator</a>
+          <a href="about.html" class="hm-btn"><i class="fa-solid fa-circle-info"></i>About Us</a>
+        </div>
       </div>
+    </section>
 
-      <aside class="layout-side">
-        <!-- DAILY TOP SPENDERS -->
-        <div class="side-block">
-          <div class="side-head">Daily Top Spenders</div>
-          <div class="spenders" id="spenders"></div>
-        </div>
+    <section class="hm-strip">
+      <div class="container">
+        <div><b>2,400+</b><span>Novels</span></div>
+        <div><b>58,000+</b><span>Chapters</span></div>
+        <div><b>120,000+</b><span>Users</span></div>
+        <div><b>14+</b><span>Languages</span></div>
+      </div>
+    </section>
 
-        <!-- AD BLOCKER -->
-        <div class="adnotice" id="adnotice">
-          <p><i class="fa-solid fa-triangle-exclamation"></i> Ad Blocker Detected — Please disable to support us.</p>
-          <a href="#" class="btn btn-sm" id="dismissAd">Dismiss</a>
-        </div>
-      </aside>
-
-    </div>
+    <section class="hm-pair">
+      <div class="hm-cell">
+        <div class="ic"><i class="fa-solid fa-robot"></i></div>
+        <h2>Machine Translation</h2>
+        <p>Our AI engine translates chapters within minutes of release — with consistent names and terms across every series.</p>
+        <a href="translate.html" class="hm-btn">Try it now</a>
+      </div>
+      <div class="hm-cell">
+        <div class="ic"><i class="fa-solid fa-circle-info"></i></div>
+        <h2>About the Company</h2>
+        <p>Three people with one obsession: breaking down the barriers between readers and the stories they love.</p>
+        <a href="about.html" class="hm-btn">Meet the team</a>
+      </div>
+    </section>
 
   </main>
 
-  <div class="toast" id="toast"></div>
-
-  <!-- FOOTER -->
   <footer>
     <div class="container footer-inner">
-      <div class="f-brand"><img src="assets/brand/fox-symbol.svg" class="f-mark" alt="">Fox <span>· Light Novels</span></div>
+      <div class="f-brand">SECTiN <span>· Read Light Novels · Machine Translation</span></div>
       <div class="social-icons">
         <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
